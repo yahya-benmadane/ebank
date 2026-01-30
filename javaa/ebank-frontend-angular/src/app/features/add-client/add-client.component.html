@@ -1,0 +1,61 @@
+<div class="add-client-page">
+  <div class="add-client-card">
+    <div class="add-client-header">
+      <div>
+        <h1 class="add-client-title">Ajouter un nouveau client</h1>
+        <p class="add-client-subtitle">
+          Saisissez les informations d'identité pour créer le profil du client et générer ses accès.
+        </p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="add-client-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Numéro d'identité</label>
+          <input type="text" name="identityNumber" [(ngModel)]="form.identityNumber" placeholder="Ex : AB123456" />
+        </div>
+        <div class="form-field">
+          <label>Date de naissance</label>
+          <input type="date" name="birthDate" [(ngModel)]="form.birthDate" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Prénom</label>
+          <input type="text" name="firstName" [(ngModel)]="form.firstName" placeholder="Prénom du client" />
+        </div>
+        <div class="form-field">
+          <label>Nom</label>
+          <input type="text" name="lastName" [(ngModel)]="form.lastName" placeholder="Nom de famille" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="email" [(ngModel)]="form.email" placeholder="adresse@mail.com" />
+        </div>
+        <div class="form-field">
+          <label>Adresse postale</label>
+          <input type="text" name="address" [(ngModel)]="form.address" placeholder="Adresse complète du client" />
+        </div>
+      </div>
+
+      @if (error) {
+        <div class="form-error">{{ error }}</div>
+      }
+      @if (success) {
+        <div class="form-success">{{ success }}</div>
+      }
+      @if (generatedLogin) {
+        <div class="generated-login">{{ generatedLogin }}</div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Créer le client</button>
+      </div>
+    </form>
+  </div>
+</div>

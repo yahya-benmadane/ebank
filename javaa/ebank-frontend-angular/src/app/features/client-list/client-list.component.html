@@ -1,0 +1,60 @@
+<div class="client-list-page">
+  <div class="client-list-card">
+    <div class="client-list-header">
+      <div>
+        <h1 class="client-list-title">Liste des clients</h1>
+        <p class="client-list-subtitle">
+          Recherchez les clients par nom, prénom ou numéro d'identité.
+        </p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSearch($event)" class="client-list-search">
+      <input
+        type="text"
+        placeholder="Rechercher par nom, prénom ou N° d'identité"
+        [(ngModel)]="keyword"
+        name="keyword"
+      />
+      <button type="submit" class="btn-primary">Rechercher</button>
+    </form>
+
+    @if (loading) {
+      <div class="client-list-info">Chargement...</div>
+    }
+    @if (error) {
+      <div class="client-list-error">{{ error }}</div>
+    }
+
+    @if (!loading && !error) {
+      @if (clients.length === 0) {
+        <p class="client-list-info">Aucun client trouvé.</p>
+      } @else {
+        <div class="client-list-table-wrapper">
+          <table class="client-list-table">
+            <thead>
+              <tr>
+                <th>N° identité</th>
+                <th>Nom complet</th>
+                <th>Email</th>
+                <th>Adresse</th>
+                <th>Login</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of clients; track c.id) {
+                <tr>
+                  <td>{{ c.identityNumber }}</td>
+                  <td>{{ c.firstName }} {{ c.lastName }}</td>
+                  <td>{{ c.email }}</td>
+                  <td>{{ c.address }}</td>
+                  <td>{{ c.login }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>

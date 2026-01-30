@@ -1,0 +1,86 @@
+<div class="client-dashboard-page">
+  <div class="client-dashboard-card">
+    @if (loading) {
+      <div class="client-dashboard-info">Chargement...</div>
+    } @else if (!accounts.length) {
+      <h1 class="client-dashboard-title">Tableau de bord client</h1>
+      <p class="client-dashboard-info">Vous n'avez pas encore de comptes bancaires.</p>
+    } @else {
+      <div class="client-dashboard-header">
+        <div>
+          <h1 class="client-dashboard-title">Tableau de bord client</h1>
+          <p class="client-dashboard-subtitle">
+            Sélectionnez un compte pour consulter son solde et ses dernières opérations.
+          </p>
+        </div>
+      </div>
+
+      @if (error) {
+        <div class="client-dashboard-error">{{ error }}</div>
+      }
+
+      <div class="client-dashboard-topbar">
+        <div class="account-select">
+          <label>Compte</label>
+          <select [ngModel]="selectedRib" (ngModelChange)="onAccountChange($event)">
+            @for (acc of accounts; track acc.id) {
+              <option [value]="acc.rib">{{ acc.rib }}</option>
+            }
+          </select>
+        </div>
+
+        @if (selectedAccount) {
+          <div class="account-balance">
+            <span>Solde disponible</span>
+            <strong>{{ selectedAccount.balance }} MAD</strong>
+          </div>
+        }
+
+        <button type="button" class="btn-primary" (click)="goToTransfer()">
+          Nouveau virement
+        </button>
+      </div>
+
+      <div class="client-dashboard-operations">
+        <h2 class="operations-title">Dernières opérations</h2>
+
+        @if (operations.length === 0) {
+          <p class="client-dashboard-info">Aucune opération trouvée pour ce compte.</p>
+        } @else {
+          <div class="operations-table-wrapper">
+            <table class="operations-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Intitulé</th>
+                  <th>Type</th>
+                  <th>Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (op of operations; track op.id) {
+                  <tr>
+                    <td>{{ formatDate(op.date) }}</td>
+                    <td>{{ op.label }}</td>
+                    <td>{{ op.type }}</td>
+                    <td>{{ op.amount }} MAD</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="operations-pagination">
+            <button type="button" class="pagination-button" (click)="prevPage()" [disabled]="page === 0">
+              Précédent
+            </button>
+            <span class="pagination-info">Page {{ page + 1 }} / {{ totalPages || 1 }}</span>
+            <button type="button" class="pagination-button" (click)="nextPage()" [disabled]="page >= totalPages - 1 || totalPages === 0">
+              Suivant
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,126 @@
+.add-client-page {
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 56px);
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.add-client-card {
+  width: 100%;
+  max-width: 900px;
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 1.9rem 2rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.add-client-header {
+  margin-bottom: 1.5rem;
+}
+
+.add-client-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.add-client-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.add-client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.form-field input {
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  outline: none;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.form-field input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+.form-error {
+  font-size: 0.85rem;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.form-success {
+  font-size: 0.85rem;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.generated-login {
+  font-size: 0.85rem;
+  color: #1f2937;
+  background: #e5e7eb;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  border-radius: 999px;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #f9fafb;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.55);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+@media (max-width: 900px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

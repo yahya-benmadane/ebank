@@ -1,0 +1,52 @@
+<div class="add-account-page">
+  <div class="add-account-card">
+    <div class="add-account-header">
+      <div>
+        <h1 class="add-account-title">Créer un nouveau compte bancaire</h1>
+        <p class="add-account-subtitle">
+          Associez un RIB à un client existant et définissez son solde initial.
+        </p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="add-account-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>RIB</label>
+          <input type="text" name="rib" [(ngModel)]="form.rib" placeholder="Ex : MA1234567890000000001" />
+        </div>
+        <div class="form-field">
+          <label>Numéro d'identité du client</label>
+          <input type="text" name="clientIdentityNumber" [(ngModel)]="form.clientIdentityNumber" placeholder="CIN / CNE" />
+        </div>
+      </div>
+
+      <div class="form-row form-row-single">
+        <div class="form-field">
+          <label>Solde initial</label>
+          <input type="number" name="initialBalance" [(ngModel)]="form.initialBalance" min="0" step="0.01" placeholder="0.00" />
+        </div>
+      </div>
+
+      @if (error) {
+        <div class="form-error">{{ error }}</div>
+      }
+      @if (success) {
+        <div class="form-success">{{ success }}</div>
+      }
+
+      @if (createdAccount) {
+        <div class="account-summary">
+          <h3>Compte créé</h3>
+          <p><strong>RIB :</strong> {{ createdAccount.rib }}</p>
+          <p><strong>Solde :</strong> {{ createdAccount.balance }} MAD</p>
+          <p><strong>Client :</strong> {{ createdAccount.clientFullName }}</p>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Créer le compte</button>
+      </div>
+    </form>
+  </div>
+</div>

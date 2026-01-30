@@ -1,0 +1,128 @@
+.navbar {
+  height: 56px;
+  padding: 0 1.8rem;
+  background: #020617;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar-left,
+.navbar-center,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-left {
+  min-width: 0;
+}
+
+.navbar-center {
+  flex: 1;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.navbar-right {
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.navbar-logo-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9fafb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.55);
+}
+
+.navbar-logo-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.navbar-link {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  text-decoration: none;
+  padding: 0.2rem 0.4rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar-link:hover {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #ffffff;
+}
+
+.navbar-role-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  color: #e5e7eb;
+}
+
+.navbar-user-login {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.navbar-logout {
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #111827;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.navbar-logout:hover {
+  background: #0b1120;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.navbar-logout:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+  .navbar-center {
+    display: none;
+  }
+  .navbar-logo-text {
+    display: none;
+  }
+}

@@ -1,0 +1,47 @@
+<div class="transfer-page">
+  <div class="transfer-card">
+    <ng-container *ngIf="loading">
+      <div class="transfer-info">Chargement...</div>
+    </ng-container>
+    <ng-container *ngIf="!loading && !accounts.length">
+      <h1 class="transfer-title">Nouveau virement</h1>
+      <p class="transfer-info">Aucun compte.</p>
+    </ng-container>
+    <ng-container *ngIf="!loading && accounts.length">
+      <div class="transfer-header">
+        <h1 class="transfer-title">Nouveau virement</h1>
+        <p class="transfer-subtitle">Saisissez beneficiaire et montant.</p>
+      </div>
+      <div class="form-error" *ngIf="error">{{ error }}</div>
+      <div class="form-success" *ngIf="success">{{ success }}</div>
+      <form (ngSubmit)="onSubmit()" class="transfer-form">
+        <div class="form-field">
+          <label>Compte emetteur</label>
+          <select *ngIf="multipleAccounts" [(ngModel)]="fromRib" name="fromRib">
+            <option *ngFor="let acc of accounts; trackBy: trackByRib" [value]="acc.rib">{{ acc.rib }} - {{ acc.balance }} MAD</option>
+          </select>
+          <input *ngIf="!multipleAccounts" type="text" [value]="fromRib" readonly />
+        </div>
+        <div class="form-field">
+          <label>RIB destinataire</label>
+          <input type="text" [(ngModel)]="toRib" name="toRib" />
+        </div>
+        <div class="form-field">
+          <label>Montant</label>
+          <input type="number" min="0" step="0.01" [(ngModel)]="amount" name="amount" />
+        </div>
+        <div class="form-field">
+          <label>Motif</label>
+          <input type="text" [(ngModel)]="motif" name="motif" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" [disabled]="submitting">{{ submitting ? 'Traitement' : 'Valider' }}</button>
+        </div>
+      </form>
+      <div class="transfer-summary" *ngIf="transferInfo">
+        <h3>Dernier virement</h3>
+        <p>De: {{ transferInfo.fromRib }} Vers: {{ transferInfo.toRib }} {{ transferInfo.amount }} MAD Solde: {{ transferInfo.fromNewBalance }} MAD</p>
+      </div>
+    </ng-container>
+  </div>
+</div>

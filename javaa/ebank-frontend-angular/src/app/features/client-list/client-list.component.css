@@ -1,0 +1,132 @@
+.client-list-page {
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 56px);
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.client-list-card {
+  width: 100%;
+  max-width: 1000px;
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 1.9rem 2rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.client-list-header {
+  margin-bottom: 1.3rem;
+}
+
+.client-list-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.client-list-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.client-list-search {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.client-list-search input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  color: #0f172a;
+}
+
+.client-list-search input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary {
+  border-radius: 999px;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.client-list-info {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.client-list-error {
+  font-size: 0.9rem;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.client-list-table-wrapper {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+}
+
+.client-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.client-list-table thead {
+  background: #e5e7eb;
+}
+
+.client-list-table th,
+.client-list-table td {
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+}
+
+.client-list-table th {
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.client-list-table td {
+  border-bottom: 1px solid #f3f4f6;
+  color: #111827;
+}
+
+.client-list-table tr:hover td {
+  background: #f3f4ff;
+}
+
+@media (max-width: 900px) {
+  .client-list-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-primary {
+    width: 100%;
+  }
+}

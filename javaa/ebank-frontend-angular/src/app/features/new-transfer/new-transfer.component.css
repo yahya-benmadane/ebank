@@ -1,0 +1,18 @@
+.transfer-page { padding: 1.5rem 2rem; min-height: calc(100vh - 56px); background: #020617; display: flex; justify-content: center; align-items: flex-start; }
+.transfer-card { width: 100%; max-width: 800px; background: #f9fafb; border-radius: 18px; padding: 1.9rem 2rem; box-shadow: 0 18px 40px rgba(15,23,42,0.45); }
+.transfer-header { margin-bottom: 1.3rem; }
+.transfer-title { margin: 0; font-size: 1.55rem; font-weight: 600; color: #0f172a; }
+.transfer-subtitle { margin: 0.35rem 0 0; font-size: 0.9rem; color: #6b7280; }
+.transfer-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.25rem; }
+.form-field label { font-size: 0.9rem; font-weight: 500; color: #4b5563; }
+.form-field input, .form-field select { padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.95rem; background: #fff; color: #0f172a; }
+.form-error { margin-bottom: 0.6rem; font-size: 0.85rem; color: #b91c1c; background: #fee2e2; border-radius: 8px; padding: 0.55rem 0.7rem; }
+.form-success { margin-bottom: 0.6rem; font-size: 0.85rem; color: #166534; background: #dcfce7; border-radius: 8px; padding: 0.55rem 0.7rem; }
+.transfer-info { font-size: 0.9rem; color: #6b7280; }
+.form-actions { margin-top: 0.4rem; display: flex; justify-content: flex-end; }
+.btn-primary { border-radius: 999px; border: none; padding: 0.55rem 1.4rem; font-size: 0.95rem; font-weight: 600; background: linear-gradient(135deg,#2563eb,#1d4ed8); color: #f9fafb; cursor: pointer; }
+.btn-primary:disabled { opacity: 0.6; cursor: default; }
+.transfer-summary { margin-top: 1.2rem; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid #e5e7eb; background: #f3f4ff; font-size: 0.9rem; }
+.transfer-summary h3 { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 600; }
+.transfer-summary p { margin: 0.1rem 0; }

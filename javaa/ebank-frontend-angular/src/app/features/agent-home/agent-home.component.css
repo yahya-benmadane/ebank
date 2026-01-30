@@ -1,0 +1,99 @@
+.agent-page {
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 60px);
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.agent-card {
+  width: 100%;
+  max-width: 900px;
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 1.8rem 2rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.agent-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.agent-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.agent-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.agent-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.agent-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.agent-action {
+  display: block;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.agent-action h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.agent-action p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b7280;
+}
+
+.agent-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  border-color: #2563eb;
+  background-color: #f3f4ff;
+}
+
+@media (max-width: 900px) {
+  .agent-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .agent-actions {
+    grid-template-columns: 1fr;
+  }
+}

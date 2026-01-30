@@ -1,0 +1,50 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-circle">EB</div>
+      <div>
+        <h1 class="app-name">EBANK</h1>
+        <p class="app-subtitle">Portail bancaire sécurisé</p>
+      </div>
+    </div>
+
+    <h2 class="login-title">Connexion à votre espace</h2>
+    <p class="login-description">
+      Saisissez les identifiants fournis par l'agence pour accéder à votre espace client ou agent.
+    </p>
+
+    <form (ngSubmit)="onSubmit()" class="login-form" #form="ngForm">
+      <div class="form-group">
+        <label>Login</label>
+        <input
+          type="text"
+          [(ngModel)]="login"
+          name="login"
+          placeholder="Entrez votre login"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Entrez votre mot de passe"
+          autocomplete="current-password"
+        />
+      </div>
+
+      @if (error) {
+        <div class="error">{{ error }}</div>
+      }
+
+      <button type="submit" class="btn-login">Se connecter</button>
+
+      <p class="login-footer-text">
+        Accès réservé aux clients et collaborateurs de la banque.
+      </p>
+    </form>
+  </div>
+</div>

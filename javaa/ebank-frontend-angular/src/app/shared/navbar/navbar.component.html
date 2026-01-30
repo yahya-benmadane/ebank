@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="navbar-brand">
+      <span class="navbar-logo-circle">EB</span>
+      <span class="navbar-logo-text">EBANK</span>
+    </div>
+  </div>
+
+  <div class="navbar-center">
+    @if (auth.user(); as user) {
+      @if (user.role === 'AGENT_GUICHET' || user.role === 'ADMIN') {
+        <a routerLink="/agent" class="navbar-link">Espace agent</a>
+        <a routerLink="/clients" class="navbar-link">Liste clients</a>
+        <a routerLink="/clients/new" class="navbar-link">Ajouter client</a>
+        <a routerLink="/accounts/new" class="navbar-link">Nouveau compte</a>
+      }
+      @if (user.role === 'CLIENT') {
+        <a routerLink="/client/dashboard" class="navbar-link">Tableau de bord</a>
+      }
+    }
+  </div>
+
+  <div class="navbar-right">
+    @if (auth.user(); as user) {
+      @if (user.role === 'ADMIN') {
+        <span class="navbar-role-badge">ADMIN</span>
+      }
+      @if (user.role === 'AGENT_GUICHET') {
+        <span class="navbar-role-badge">AGENT</span>
+      }
+      @if (user.role === 'CLIENT') {
+        <span class="navbar-role-badge">CLIENT</span>
+      }
+      <span class="navbar-user-login">{{ user.login }}</span>
+      <button class="navbar-logout" type="button" (click)="handleLogout()">
+        Déconnexion
+      </button>
+    }
+  </div>
+</nav>
